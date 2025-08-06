@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DOM</title>
+</head>
+
+<body>
+    <p> Ejercicio 1 - cambio de texto -</p>
+
+    <p id="texto1">Este es el texto original</p>
+    <button onclick="cambiarTexto()">Cambiar texto</button>
+
+
+    <!-------------------------------------------------------------------------------------------->
+
+    <script>
+        const parrafo = document.getElementById("texto1");
+
+        function cambiarTexto() {
+            parrafo.textContent = "El texto ha cambiado";
+        }
+    </script>
+
+    <!-------------------------------------------------------------------------------------------->
+    <p> Ejercicio 2 - cambio de color parrafo - </p>
+
+    <button onclick="cambioColor()"> cambia color </button>
+
+
+    <script>
+        function cambioColor() {
+            if (parrafo.style.color === "red") {
+                parrafo.style.color = "black";
+            } else {
+                parrafo.style.color = "red";
+            }
+        }
+    </script>
+    <!-------------------------------------------------------------------------------------------->
+    <p> Ejercicio 3 </p>
+
+    <ul id="Lista3">
+    </ul>
+
+    <button onclick="agregarElemento()">Agregar elemento</button>
+    <button onclick="eliminarElemento()">Eliminar último</button>
+
+    <script>
+        const lista = document.getElementById("Lista3");
+
+        function agregarElemento() {
+
+            const elemento = document.createElement("li");
+            elemento.textContent = "Añadido: " + (lista.children.length + 1)
+            lista.appendChild(elemento);
+
+        }
+
+        function eliminarElemento() {
+            lista.removeChild(lista.lastElementChild);
+        }
+
+    </script>
+
+    <!-------------------------------------------------------------------------------------------->
+    <p> Ejercicio 4 - lista de nombres desde un array</p>
+
+    <button onclick="mostrarNombres()">Mostrar nombres</button>
+
+    <ul id="listaNombres"></ul>
+
+    <script>
+
+        const ul = document.getElementById("listaNombres");
+
+        const nombres = [
+            "Tortilla", "Galleta", "Leche", "Melon", "Sandia",
+            "Cerezas", "Patata", "melocoton", "Cachopo", "Vino Tinto"
+        ];
+
+
+        function mostrarNombres() {
+
+            ul.innerHTML = "";
+
+            nombres.forEach(nombre => {
+                const li = document.createElement("li");
+                li.textContent = nombre;
+                ul.appendChild(li);
+            });
+        }
+    </script>
+    <!-------------------------------------------------------------------------------------------->
+    <p> Ejercicio 5 - Contar elementos de un array</p>
+    <p id="listaNumeros"> </p>
+
+    <script>
+        const numeros = [13, 7, 42, 666, 3, 99, 0, -1, 2048, 1337];
+
+        function mostrarNumeros() {
+            const ul = document.getElementById("listaNumeros");
+            ul.innerHTML = "";
+
+            numeros.forEach(n => {
+                const li = document.createElement("li");
+                li.textContent = n;
+                ul.appendChild(li);
+            });
+
+            const liContador = document.createElement("li");
+            liContador.textContent = "Hay " + numeros.length + " elementos en la lista";
+
+            ul.appendChild(liContador);
+        }
+
+
+        mostrarNumeros();
+
+    </script>
+
+    <!-------------------------------------------------------------------------------------------->
+    <p> Ejercicio 6 - Crear un formulario con nodos</p>
+
+
+    <div id="contenedor"></div>
+    <script>
+
+        // base
+        const formulario = document.createElement("form");
+
+        // label
+        const label = document.createElement("label");
+        label.setAttribute("for", "nombre");
+        label.textContent = "Nombre: ";
+
+        // input
+        const input = document.createElement("input");
+        input.setAttribute("type", "text");
+        input.setAttribute("id", "nombre");
+        input.setAttribute("name", "nombre");
+
+        //boton
+        const boton = document.createElement("button");
+        boton.setAttribute("type", "submit");
+        boton.textContent = "Enviar";
+
+        // Insertar nodos 
+        formulario.appendChild(label);
+        formulario.appendChild(input);
+        formulario.appendChild(document.createElement("br"));
+        formulario.appendChild(document.createElement("br"));
+        formulario.appendChild(boton);
+
+        // crearformulario 
+        document.getElementById("contenedor").appendChild(formulario);
+    </script>
+
+    <p> Ejercicio 7 - Crear una tabla a partir de un array de nombres</p>
+
+    <table id="tablaNombres" style="border: 1px solid black;"></table>
+
+    <script>
+        {
+            const nombres7 = ["Tortilla", "Galleta", "Leche", "Melon", "Sandia", "Cerezas", "Patata", "Melocoton", "Cachopo", "Vino Tinto"];
+
+            const tabla = document.getElementById("tablaNombres");
+            tabla.innerHTML = "";
+
+            nombres7.forEach(nombre => {
+                const fila = document.createElement("tr");
+                const td = document.createElement("td");
+
+                td.textContent = nombre;
+                td.setAttribute("style", "border: 1px solid black;");
+
+                fila.appendChild(td);
+                tabla.appendChild(fila);
+            });
+
+        }
+    </script>
+
+</body>
+
+</html>
